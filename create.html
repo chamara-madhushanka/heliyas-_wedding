@@ -1,104 +1,158 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wedding Invite Link Generator</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 32px auto; padding: 0 16px; background: #faf7f2; color: #222; }
-    .card { background: #fff; border: 1px solid #e6dfd3; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
-    label { display: block; font-size: 13px; font-weight: 600; margin-top: 12px; }
-    input, select, textarea { width: 100%; box-sizing: border-box; padding: 10px; margin-top: 6px; border: 1px solid #d5cbb8; border-radius: 8px; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-    button, a.btn { padding: 10px 14px; border-radius: 8px; border: 0; background: #8c6d3f; color: #fff; font-weight: 600; cursor: pointer; text-decoration: none; font-size: 14px; }
-    button.sec, a.btn.sec { background: #efe9dc; color: #222; }
-    .out { background: #f5f1e8; padding: 10px; border-radius: 8px; word-break: break-all; font-size: 13px; margin-top: 10px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
-    th, td { border-bottom: 1px solid #ece6da; padding: 8px; text-align: left; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 460px;
+      margin: 40px auto;
+      padding: 0 16px;
+      background: #faf7f2;
+      color: #2b241d;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e6dfd3;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.04);
+    }
+    h2 { margin: 0 0 6px; font-size: 20px; }
+    p.sub { margin: 0 0 20px; font-size: 13px; color: #7a6f62; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-top: 14px; }
+    input, select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1px solid #d5cbb8;
+      border-radius: 10px;
+      font-size: 15px;
+      background: #fff;
+    }
+    .greeting {
+      margin-top: 18px;
+      padding: 10px 12px;
+      background: #f9f4eb;
+      border-left: 3px solid #b8965c;
+      border-radius: 6px;
+      font-size: 14px;
+      color: #5c4b32;
+    }
+    .link-box {
+      margin-top: 12px;
+      padding: 12px;
+      background: #f4f1ea;
+      border-radius: 10px;
+      font-size: 13px;
+      word-break: break-all;
+      color: #333;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    button, a.btn {
+      padding: 12px;
+      border-radius: 10px;
+      border: 0;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+    .primary { background: #8c6d3f; color: #fff; grid-column: span 2; }
+    .wa { background: #25d366; color: #fff; }
+    .sec { background: #efe9dc; color: #2b241d; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h2>Invitation Link Generator</h2>
-    <label>Base URL</label>
-    <input id="baseUrl" value="https://weddinginvitation-rho-cyan.vercel.app/" />
-    <label>Guest Name</label>
-    <input id="guestName" placeholder="e.g. Kasun or Perera" />
-    <label>Invite Type</label>
-    <select id="inviteType">
-      <option value="single">single</option>
-      <option value="couple">couple</option>
-      <option value="family">family</option>
-    </select>
-    <label>Guests (1-10)</label>
-    <input id="guests" type="number" min="1" max="10" value="1" />
-    <div class="out" id="previewLink">https://weddinginvitation-rho-cyan.vercel.app/</div>
-    <div class="row">
-      <button onclick="copySingle()">Copy Link</button>
-      <a class="btn sec" id="openLink" href="https://weddinginvitation-rho-cyan.vercel.app/" target="_blank">Open Preview</a>
-      <button class="sec" onclick="waSingle()">WhatsApp</button>
-    </div>
-  </div>
+    <h2>Wedding Invite Generator</h2>
+    <p class="sub">Enter guest details to create a personalized link.</p>
 
-  <div class="card">
-    <h3>Bulk Generator (Name, type, guests per line)</h3>
-    <textarea id="bulkInput" rows="5" placeholder="Kasun, single, 1&#10;Perera, couple, 2&#10;Silva, family, 5"></textarea>
-    <div class="row">
-      <button onclick="buildBulk()">Generate Table</button>
-      <button class="sec" onclick="downloadCsv()">Download CSV</button>
+    <label for="guestName">Guest Name</label>
+    <input id="guestName" type="text" placeholder="e.g. Kasun or Perera" />
+
+    <label for="inviteType">Invite Type</label>
+    <select id="inviteType">
+      <option value="single">Single (1 Guest)</option>
+      <option value="couple">Couple (2 Guests)</option>
+      <option value="family">Family (4+ Guests)</option>
+    </select>
+
+    <label for="guests">Number of Guests</label>
+    <input id="guests" type="number" min="1" max="10" value="1" />
+
+    <div class="greeting" id="greetingPreview">Preview: Dear Guest</div>
+    <div class="link-box" id="linkOutput"></div>
+
+    <div class="actions">
+      <button class="primary" id="copyBtn" onclick="copyLink()">Copy Link</button>
+      <button class="wa" onclick="shareWhatsApp()">Send via WhatsApp</button>
+      <a class="btn sec" id="previewBtn" target="_blank">Open Preview</a>
     </div>
-    <div id="bulkTable"></div>
   </div>
 
   <script>
-    const els = ["baseUrl", "guestName", "inviteType", "guests"].map(id => document.getElementById(id));
-    function makeUrl(name, type, guests) {
-      const base = document.getElementById("baseUrl").value.trim().replace(/\/+$/, "") + "/";
-      const u = new URL(base);
-      if (name) u.searchParams.set("to", name.trim());
-      u.searchParams.set("type", type || "single");
-      if (guests) u.searchParams.set("guests", String(guests));
-      return u.toString();
+    const BASE_URL = "https://weddinginvitation-rho-cyan.vercel.app/";
+
+    const nameEl = document.getElementById("guestName");
+    const typeEl = document.getElementById("inviteType");
+    const guestsEl = document.getElementById("guests");
+    const linkEl = document.getElementById("linkOutput");
+    const greetingEl = document.getElementById("greetingPreview");
+    const previewBtn = document.getElementById("previewBtn");
+    const copyBtn = document.getElementById("copyBtn");
+
+    function update() {
+      const name = nameEl.value.trim();
+      const type = typeEl.value;
+      const guests = guestsEl.value || "1";
+
+      const url = new URL(BASE_URL);
+      if (name) url.searchParams.set("to", name);
+      url.searchParams.set("type", type);
+      url.searchParams.set("guests", guests);
+
+      const finalUrl = url.toString();
+      linkEl.textContent = finalUrl;
+      previewBtn.href = finalUrl;
+
+      let display = name || "Guest";
+      if (type === "couple") display = "Mr. & Mrs. " + display;
+      if (type === "family") display = "Mr. & Mrs. " + display + " & Family";
+      greetingEl.textContent = "Preview: Dear " + display;
     }
-    function sync() {
-      const [base, name, type, guests] = els.map(e => e.value);
-      const url = makeUrl(name, type, guests);
-      document.getElementById("previewLink").textContent = url;
-      document.getElementById("openLink").href = url;
-    }
-    els.forEach(e => e.addEventListener("input", sync));
-    document.getElementById("inviteType").addEventListener("change", e => {
-      const g = document.getElementById("guests");
-      if (e.target.value === "single") g.value = 1;
-      if (e.target.value === "couple") g.value = 2;
-      if (e.target.value === "family") g.value = 4;
-      sync();
+
+    typeEl.addEventListener("change", () => {
+      if (typeEl.value === "single") guestsEl.value = 1;
+      if (typeEl.value === "couple") guestsEl.value = 2;
+      if (typeEl.value === "family") guestsEl.value = 4;
+      update();
     });
-    function copySingle() { navigator.clipboard.writeText(document.getElementById("previewLink").textContent); }
-    function waSingle() {
-      const url = document.getElementById("previewLink").textContent;
-      window.open("https://wa.me/?text=" + encodeURIComponent("Here is your wedding invitation: " + url), "_blank");
+
+    nameEl.addEventListener("input", update);
+    guestsEl.addEventListener("input", update);
+
+    function copyLink() {
+      navigator.clipboard.writeText(linkEl.textContent);
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => copyBtn.textContent = "Copy Link", 1500);
     }
-    function parseBulk() {
-      return document.getElementById("bulkInput").value.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(line => {
-        const [name = "", type = "single", guests = "1"] = line.split(",").map(s => s.trim());
-        return { name, type, guests, url: makeUrl(name, type, guests) };
-      });
+
+    function shareWhatsApp() {
+      const text = "Here is your wedding invitation: " + linkEl.textContent;
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
     }
-    function buildBulk() {
-      const rows = parseBulk();
-      document.getElementById("bulkTable").innerHTML = "<table><tr><th>Guest</th><th>Link</th></tr>" +
-        rows.map(r => `<tr><td>${r.name}</td><td><a href="${r.url}" target="_blank">${r.url}</a></td></tr>`).join("") + "</table>";
-    }
-    function downloadCsv() {
-      const rows = parseBulk();
-      const csv = "Name,Type,Guests,Link\n" + rows.map(r => `"${r.name}","${r.type}","${r.guests}","${r.url}"`).join("\n");
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-      a.download = "wedding-invites.csv";
-      a.click();
-    }
-    sync();
+
+    update();
   </script>
 </body>
 </html>
