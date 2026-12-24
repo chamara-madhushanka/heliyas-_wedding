@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1059,7 +1059,7 @@ form.rsvp-form textarea {
 <!-- =========================================================
      LUXURY EMBOSSED 3D ENVELOPE OVERLAY
      ========================================================= -->
-<div class="envelope-overlay" id="envelopeOverlay" role="button" tabindex="0" aria-label="Tap to break the seal and open wedding invitation">
+<div class="envelope-overlay" id="envelopeOverlay" role="button" tabindex="0" aria-label="Tap to open wedding invitation">
   <div class="env-container">
     <!-- Subtle embossed sakura line art on flaps -->
     <svg class="env-embossed-svg" viewBox="0 0 400 700" fill="none">
@@ -1078,7 +1078,7 @@ form.rsvp-form textarea {
 
     <div class="env-flap-bottom">
       <div class="env-guest-name" id="envGuestName">Dear Honoured Guest,</div>
-      <div class="env-tap-hint">Tap to Break the Seal</div>
+      <div class="env-tap-hint">Tap to Open</div>
     </div>
 
     <div class="env-flap-top">
@@ -1701,6 +1701,26 @@ const play=()=>{ty.hidden=true;void ty.offsetWidth;ty.hidden=false;setTimeout(bu
 form.addEventListener('submit',()=>{joy=form.querySelector('input[name=attendance]:checked').value==='Joyfully accept';ty.querySelector('p').textContent=document.getElementById('confirmText').textContent;replay=true;play()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&replay&&!ty.hidden){replay=false;play()}});
 ty.querySelector('button').onclick=()=>{ty.hidden=true;replay=false}})();
+</script>
+<style>
+.wax-seal-btn svg:first-child,.wax-seal-btn svg:last-child{clip-path:none!important;translate:none!important;rotate:none!important;opacity:1!important}
+.wax-seal-btn svg:last-child{display:none}
+.envelope-overlay.opening .wax-seal-btn{animation:sealBloom 1.2s ease-in-out forwards!important}
+@keyframes sealBloom{0%{scale:1}20%{scale:.92}55%{scale:1.14;opacity:1;filter:drop-shadow(0 0 22px #ffd36b) brightness(1.2)}100%{scale:1.45;opacity:0;filter:drop-shadow(0 0 40px #ffe7a8) brightness(1.7) blur(5px)}}
+.wax-seal-wrap:before,.wax-seal-wrap:after{content:"";position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px;border-radius:50%;border:2px solid #d9ad55;opacity:0;pointer-events:none}
+.opening .wax-seal-wrap:before{animation:ripple 1.1s .35s ease-out}
+.opening .wax-seal-wrap:after{animation:ripple 1.1s .6s ease-out}
+@keyframes ripple{0%{opacity:.9;scale:1}100%{opacity:0;scale:3.2}}
+.envelope-overlay.opening .env-flap-top{transition:transform 1s .8s ease-in,opacity .3s 1.55s!important}
+.opening .env-head{transition-delay:.7s}
+.opening .env-card{transition-delay:1.2s!important}
+</style>
+<script>
+(()=>{const o=document.getElementById('envelopeOverlay'),w=o&&o.querySelector('.wax-seal-wrap');if(!w)return;let done=false;
+const spark=()=>{if(done||matchMedia('(prefers-reduced-motion:reduce)').matches)return;done=true;const r=w.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+setTimeout(()=>{for(let i=0;i<40;i++){const e=document.createElement('i'),a=Math.random()*6.28,d=60+Math.random()*130;e.className='dust';e.style.left=x+'px';e.style.top=y+'px';document.body.append(e);
+e.animate([{opacity:1,transform:'none'},{opacity:1,offset:.6},{opacity:0,transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-40}px) scale(.3)`}],{duration:900+Math.random()*700,easing:'ease-out',fill:'forwards'}).onfinish=()=>e.remove()}},550)};
+o.addEventListener('click',spark);o.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')spark()})})();
 </script>
 </body>
 </html>
